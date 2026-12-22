@@ -50,3 +50,21 @@ test_that("visual elements are correct", {
   vdiffr::expect_doppelganger("h", H)
 
 })
+
+
+context("vignette")
+test_that("intro-to-viridis vignette has no reported typos or broken inline code", {
+
+  vignette_path <- testthat::test_path("..", "..", "vignettes", "intro-to-viridis.Rmd")
+  skip_if_not(file.exists(vignette_path), "Vignette source not available")
+
+  lines <- readLines(vignette_path, warn = FALSE, encoding = "UTF-8")
+
+  expect_false(any(grepl("\\bcivids\\b", lines)))
+  expect_true(any(grepl("\\bcividis\\b", lines)))
+  expect_false(any(grepl("\\binfor\\b", lines)))
+  expect_false(any(grepl("`[a-zA-Z0-9_]+`\\(\\)", lines)))
+  expect_true(any(grepl("`rocket\\(\\)`", lines)))
+  expect_true(any(grepl("`turbo\\(\\)`", lines)))
+
+})
