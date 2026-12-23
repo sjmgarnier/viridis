@@ -4,6 +4,7 @@
 
 * Fix the `scale_name` deprecation warning of the discrete scales.
 * Require ggplot2 3.5.0 or later.
+* State that `turbo` is not perceptually uniform.
 
 ---
 

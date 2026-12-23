@@ -24,7 +24,7 @@ img {
 
 Use the color scales in this package to make plots that are pretty,
 better represent your data, easier to read by those with colorblindness, and
-print well in gray scale.
+print well in gray scale (except `turbo`).
 
 Install **viridis** like any R package:
 
@@ -66,18 +66,18 @@ ggplot(data.frame(x = rnorm(10000), y = rnorm(10000)), aes(x = x, y = y)) +
 package [`viridisLite`](https://cran.r-project.org/package=viridisLite) 
 provide a series of color maps that are designed to improve graph readability 
 for readers with common forms of color blindness and/or color vision deficiency. 
-The color maps are also perceptually-uniform, both in regular form and also when 
-converted to black-and-white for printing. 
+The color maps, except `turbo`, are also perceptually-uniform, both in regular
+form and also when converted to black-and-white for printing. 
 
 These color maps are designed to be:
 
 - **Colorful**, spanning as wide a palette as possible so as to make differences 
  easy to see,
-- **Perceptually uniform**, meaning that values close to each other have 
+- **Perceptually uniform** (except `turbo`), meaning that values close to each other have 
  similar-appearing colors and values far away from each other have more 
 different-appearing colors, consistently across the range of values,
 - **Robust to colorblindness**, so that the above properties hold true for 
- people with common forms of colorblindness, as well as in grey scale printing, and
+ people with common forms of colorblindness, as well as in grey scale printing (except `turbo`), and
 - **Pretty**, oh so pretty
 
 `viridisLite` provides the base functions for generating the color maps in base 
