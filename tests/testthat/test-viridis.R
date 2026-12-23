@@ -51,3 +51,59 @@ test_that("visual elements are correct", {
   vdiffr::expect_doppelganger("g", G)
   vdiffr::expect_doppelganger("h", H)
 })
+
+context("plot colours")
+
+plot_colours <- function(x, scale) {
+  p <- ggplot2::ggplot(
+    data.frame(x = x),
+    ggplot2::aes(seq_along(x), 1, colour = x, fill = x)
+  ) +
+    ggplot2::geom_point(shape = 21) +
+    scale
+  ggplot2::layer_data(p)
+}
+
+args <- list(option = "C", alpha = 0.5, begin = 0.2, end = 0.8, direction = -1)
+scales <- list(colour = scale_color_viridis, fill = scale_fill_viridis)
+discrete_x <- factor(c("a", "b", "c"))
+discrete_cols <- do.call(viridisLite::viridis, c(list(n = 3), args))
+continuous_x <- 0:255
+knots <- c(0, 64, 128, 192, 255) + 1
+continuous_cols <- do.call(viridisLite::viridis, c(list(n = 256), args))[knots]
+
+test_that("discrete scales map viridisLite colours", {
+  for (aes in names(scales)) {
+    scale <- do.call(scales[[aes]], c(list(discrete = TRUE), args))
+    expect_equal(plot_colours(discrete_x, scale)[[aes]], discrete_cols)
+  }
+})
+
+test_that("continuous scales map viridisLite colours", {
+  for (aes in names(scales)) {
+    scale <- do.call(scales[[aes]], args)
+    out <- plot_colours(continuous_x, scale)[[aes]][knots]
+    expect_equal(toupper(out), continuous_cols)
+  }
+})
+
+test_that("custom aesthetics apply to colour and fill", {
+  both <- list(aesthetics = c("colour", "fill"))
+  for (f in scales) {
+    out <- plot_colours(
+      discrete_x,
+      do.call(f, c(list(discrete = TRUE), both, args))
+    )
+    expect_equal(out$colour, discrete_cols)
+    expect_equal(out$fill, discrete_cols)
+
+    out <- plot_colours(continuous_x, do.call(f, c(both, args)))
+    expect_equal(toupper(out$colour[knots]), continuous_cols)
+    expect_equal(toupper(out$fill[knots]), continuous_cols)
+  }
+})
+
+test_that("scale_colour_viridis maps viridisLite colours", {
+  scale <- do.call(scale_colour_viridis, c(list(discrete = TRUE), args))
+  expect_equal(plot_colours(discrete_x, scale)$colour, discrete_cols)
+})
