@@ -121,7 +121,7 @@ data("geyser", package="MASS")
 
 ggplot(geyser, aes(x = duration, y = waiting)) +
   xlim(0.5, 6) + ylim(40, 110) +
-  stat_density2d(aes(fill = ..level..), geom = "polygon") +
+  stat_density2d(aes(fill = after_stat(level)), geom = "polygon") +
   theme_bw() +
   theme(panel.grid = element_blank()) -> gg
 
