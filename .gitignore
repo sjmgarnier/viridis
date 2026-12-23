@@ -12,3 +12,4 @@ cran_graphs2.R
 revdep/checks.noindex
 revdep/library.noindex
 revdep/data.sqlite
+/docs/
