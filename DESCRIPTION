@@ -23,7 +23,7 @@ Description: Color maps designed to improve graph readability for readers with
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends:
-    R (>= 2.10),
+    R (>= 4.2),
     viridisLite (>= 0.4.0)
 Imports:
     ggplot2 (>= 3.5.0),
