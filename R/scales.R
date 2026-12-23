@@ -177,8 +177,9 @@ scale_fill_viridis <- function(
   if (discrete) {
     discrete_scale(
       aesthetics,
-      "viridis",
-      viridis_pal(alpha, begin, end, direction, option),
+      ,
+      # Empty `scale_name`: unnamed `...` arguments then start at `name`.
+      palette = viridis_pal(alpha, begin, end, direction, option),
       ...
     )
   } else {
@@ -206,8 +207,9 @@ scale_color_viridis <- function(
   if (discrete) {
     discrete_scale(
       aesthetics,
-      "viridis",
-      viridis_pal(alpha, begin, end, direction, option),
+      ,
+      # Empty `scale_name`: unnamed `...` arguments then start at `name`.
+      palette = viridis_pal(alpha, begin, end, direction, option),
       ...
     )
   } else {

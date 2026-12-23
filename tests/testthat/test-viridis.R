@@ -107,3 +107,12 @@ test_that("scale_colour_viridis maps viridisLite colours", {
   scale <- do.call(scale_colour_viridis, c(list(discrete = TRUE), args))
   expect_equal(plot_colours(discrete_x, scale)$colour, discrete_cols)
 })
+
+test_that("an unnamed first argument names a discrete scale", {
+  old <- options(lifecycle_verbosity = "error")
+  on.exit(options(old), add = TRUE)
+  for (f in scales) {
+    scale <- f("Title", discrete = TRUE)
+    expect_equal(scale$name, "Title")
+  }
+})

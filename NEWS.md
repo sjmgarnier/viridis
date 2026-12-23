@@ -1,3 +1,12 @@
+# viridis (development version)
+
+## Minor improvements and fixes
+
+* Fix the `scale_name` deprecation warning of the discrete scales.
+* Require ggplot2 3.5.0 or later.
+
+---
+
 # viridis 0.6.5
 
 ## New features
