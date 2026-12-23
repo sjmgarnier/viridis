@@ -133,35 +133,36 @@ viridis_pal <- function(
 #'
 #'
 #' # From the main viridis example
-#' dat <- data.frame(x = rnorm(10000), y = rnorm(10000))
+#' if (requireNamespace("hexbin", quietly = TRUE)) {
+#'   dat <- data.frame(x = rnorm(10000), y = rnorm(10000))
+#'   p <- ggplot(dat, aes(x = x, y = y)) +
+#'     geom_hex() + coord_fixed() +
+#'     scale_fill_viridis() + theme_bw()
+#'   print(p)
+#' }
 #'
-#' ggplot(dat, aes(x = x, y = y)) +
-#'   geom_hex() + coord_fixed() +
-#'   scale_fill_viridis() + theme_bw()
+#' if (requireNamespace("MASS", quietly = TRUE)) {
+#'   library(gridExtra)
+#'   data("geyser", package = "MASS")
 #'
-#' library(ggplot2)
-#' library(MASS)
-#' library(gridExtra)
+#'   ggplot(geyser, aes(x = duration, y = waiting)) +
+#'     xlim(0.5, 6) + ylim(40, 110) +
+#'     stat_density2d(aes(fill = after_stat(level)), geom = "polygon") +
+#'     theme_bw() +
+#'     theme(panel.grid = element_blank()) -> gg
 #'
-#' data("geyser", package="MASS")
-#'
-#' ggplot(geyser, aes(x = duration, y = waiting)) +
-#'   xlim(0.5, 6) + ylim(40, 110) +
-#'   stat_density2d(aes(fill = after_stat(level)), geom = "polygon") +
-#'   theme_bw() +
-#'   theme(panel.grid = element_blank()) -> gg
-#'
-#' grid.arrange(
-#'   gg + scale_fill_viridis(option = "A") + labs(x = "Viridis A", y = NULL),
-#'   gg + scale_fill_viridis(option = "B") + labs(x = "Viridis B", y = NULL),
-#'   gg + scale_fill_viridis(option = "C") + labs(x = "Viridis C", y = NULL),
-#'   gg + scale_fill_viridis(option = "D") + labs(x = "Viridis D", y = NULL),
-#'   gg + scale_fill_viridis(option = "E") + labs(x = "Viridis E", y = NULL),
-#'   gg + scale_fill_viridis(option = "F") + labs(x = "Viridis F", y = NULL),
-#'   gg + scale_fill_viridis(option = "G") + labs(x = "Viridis G", y = NULL),
-#'   gg + scale_fill_viridis(option = "H") + labs(x = "Viridis H", y = NULL),
-#'   ncol = 4, nrow = 2
-#' )
+#'   grid.arrange(
+#'     gg + scale_fill_viridis(option = "A") + labs(x = "Viridis A", y = NULL),
+#'     gg + scale_fill_viridis(option = "B") + labs(x = "Viridis B", y = NULL),
+#'     gg + scale_fill_viridis(option = "C") + labs(x = "Viridis C", y = NULL),
+#'     gg + scale_fill_viridis(option = "D") + labs(x = "Viridis D", y = NULL),
+#'     gg + scale_fill_viridis(option = "E") + labs(x = "Viridis E", y = NULL),
+#'     gg + scale_fill_viridis(option = "F") + labs(x = "Viridis F", y = NULL),
+#'     gg + scale_fill_viridis(option = "G") + labs(x = "Viridis G", y = NULL),
+#'     gg + scale_fill_viridis(option = "H") + labs(x = "Viridis H", y = NULL),
+#'     ncol = 4, nrow = 2
+#'   )
+#' }
 #'
 #' @export
 scale_fill_viridis <- function(
