@@ -5,6 +5,9 @@
 * Fix the `scale_name` deprecation warning of the discrete scales.
 * Require ggplot2 3.5.0 or later.
 * Require R 4.2 or later.
+* Export `viridisMap()`.
+* Move viridisLite to Imports. `library(viridis)` no longer attaches it.
+* Make the vignette independent of network access.
 * State that `turbo` is not perceptually uniform.
 
 ---
@@ -17,7 +20,6 @@
 
 ## Minor improvements and fixes
 
-* Make the vignette independent of network access.
 * Fix a problem with ggplot next release (thanks to @teunbrand). 
 
 ---

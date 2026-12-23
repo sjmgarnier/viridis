@@ -107,6 +107,10 @@ test_that("scale_colour_viridis maps viridisLite colours", {
   expect_equal(plot_colours(discrete_x, scale)$colour, discrete_cols)
 })
 
+test_that("viridisMap() is available from viridis", {
+  expect_identical(viridis::viridisMap(3), viridisLite::viridisMap(3))
+})
+
 test_that("an unnamed first argument names a discrete scale", {
   old <- options(lifecycle_verbosity = "error")
   on.exit(options(old), add = TRUE)

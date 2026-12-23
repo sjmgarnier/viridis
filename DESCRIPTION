@@ -23,11 +23,11 @@ Description: Color maps designed to improve graph readability for readers with
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends:
-    R (>= 4.2),
-    viridisLite (>= 0.4.0)
+    R (>= 4.2)
 Imports:
     ggplot2 (>= 3.5.0),
-    gridExtra
+    gridExtra,
+    viridisLite (>= 0.4.0)
 Suggests:
     hexbin (>= 1.27.0),
     scales,

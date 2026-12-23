@@ -264,6 +264,10 @@ viridisLite::turbo
 #' @export
 viridisLite::viridis.map
 
+#' @importFrom viridisLite viridisMap
+#' @export
+viridisLite::viridisMap
+
 
 #' @title USA Unemployment in 2009
 #'

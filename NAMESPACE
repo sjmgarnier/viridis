@@ -12,6 +12,7 @@ export(scale_fill_viridis)
 export(turbo)
 export(viridis)
 export(viridis.map)
+export(viridisMap)
 export(viridis_pal)
 importFrom(ggplot2,
   discrete_scale,
@@ -28,5 +29,6 @@ importFrom(viridisLite,
   rocket,
   turbo,
   viridis,
-  viridis.map
+  viridis.map,
+  viridisMap
 )
