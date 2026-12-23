@@ -32,8 +32,8 @@
 #'   \item "turbo" (or "H")
 #'  }
 #'
-#' @author Bob Rudis: \email{bob@@rud.is} 
-#' @author Simon Garnier: \email{garnier@@njit.edu} 
+#' @author Bob Rudis: \email{bob@@rud.is}
+#' @author Simon Garnier: \email{garnier@@njit.edu}
 #'
 #' @examples
 #' library(scales)
@@ -42,7 +42,13 @@
 #' @importFrom viridisLite viridis
 #'
 #' @export
-viridis_pal <- function(alpha = 1, begin = 0, end = 1, direction = 1, option= "D") {
+viridis_pal <- function(
+  alpha = 1,
+  begin = 0,
+  end = 1,
+  direction = 1,
+  option = "D"
+) {
   function(n) {
     viridisLite::viridis(n, alpha, begin, end, direction, option)
   }
@@ -102,9 +108,9 @@ viridis_pal <- function(alpha = 1, begin = 0, end = 1, direction = 1, option= "D
 #'
 #' @rdname scale_viridis
 #'
-#' @author Noam Ross \email{noam.ross@@gmail.com} 
-#' @author Bob Rudis \email{bob@@rud.is} 
-#' @author Simon Garnier: \email{garnier@@njit.edu} 
+#' @author Noam Ross \email{noam.ross@@gmail.com}
+#' @author Bob Rudis \email{bob@@rud.is}
+#' @author Simon Garnier: \email{garnier@@njit.edu}
 #'
 #' @importFrom ggplot2 scale_fill_gradientn scale_color_gradientn discrete_scale
 #'
@@ -158,25 +164,58 @@ viridis_pal <- function(alpha = 1, begin = 0, end = 1, direction = 1, option= "D
 #' )
 #'
 #' @export
-scale_fill_viridis <- function(..., alpha = 1, begin = 0, end = 1, direction = 1,
-                               discrete = FALSE, option = "D", aesthetics = "fill") {
+scale_fill_viridis <- function(
+  ...,
+  alpha = 1,
+  begin = 0,
+  end = 1,
+  direction = 1,
+  discrete = FALSE,
+  option = "D",
+  aesthetics = "fill"
+) {
   if (discrete) {
-    discrete_scale(aesthetics, "viridis", viridis_pal(alpha, begin, end, direction, option), ...)
+    discrete_scale(
+      aesthetics,
+      "viridis",
+      viridis_pal(alpha, begin, end, direction, option),
+      ...
+    )
   } else {
-    scale_fill_gradientn(colours = viridisLite::viridis(256, alpha, begin, end, direction, option), aesthetics = aesthetics, ...)
+    scale_fill_gradientn(
+      colours = viridisLite::viridis(256, alpha, begin, end, direction, option),
+      aesthetics = aesthetics,
+      ...
+    )
   }
-
 }
 
 #' @rdname scale_viridis
 #' @importFrom ggplot2 scale_fill_gradientn scale_color_gradientn discrete_scale
 #' @export
-scale_color_viridis <- function(..., alpha = 1, begin = 0, end = 1, direction = 1,
-                                discrete = FALSE, option = "D", aesthetics = "color") {
+scale_color_viridis <- function(
+  ...,
+  alpha = 1,
+  begin = 0,
+  end = 1,
+  direction = 1,
+  discrete = FALSE,
+  option = "D",
+  aesthetics = "color"
+) {
   if (discrete) {
-    discrete_scale(aesthetics, "viridis", viridis_pal(alpha, begin, end, direction, option), ...)
+    discrete_scale(
+      aesthetics,
+      "viridis",
+      viridis_pal(alpha, begin, end, direction, option),
+      ...
+    )
   } else {
-    scale_color_gradientn(colours = viridisLite::viridis(256, alpha, begin, end, direction, option), aesthetics = aesthetics, ...)
+    scale_color_gradientn(
+      colours = viridisLite::viridis(256, alpha, begin, end, direction, option),
+      aesthetics = aesthetics,
+      ...
+    )
   }
 }
 

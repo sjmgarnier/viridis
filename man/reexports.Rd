@@ -19,6 +19,6 @@ These objects are imported from other packages. Follow the links
 below to see their documentation.
 
 \describe{
-  \item{viridisLite}{\code{\link[viridisLite:viridis]{cividis}}, \code{\link[viridisLite:viridis]{inferno}}, \code{\link[viridisLite:viridis]{magma}}, \code{\link[viridisLite:viridis]{mako}}, \code{\link[viridisLite:viridis]{plasma}}, \code{\link[viridisLite:viridis]{rocket}}, \code{\link[viridisLite:viridis]{turbo}}, \code{\link[viridisLite]{viridis}}, \code{\link[viridisLite]{viridis.map}}}
+  \item{viridisLite}{\code{\link[viridisLite:cividis]{cividis()}}, \code{\link[viridisLite:inferno]{inferno()}}, \code{\link[viridisLite:magma]{magma()}}, \code{\link[viridisLite:mako]{mako()}}, \code{\link[viridisLite:plasma]{plasma()}}, \code{\link[viridisLite:rocket]{rocket()}}, \code{\link[viridisLite:turbo]{turbo()}}, \code{\link[viridisLite:viridis]{viridis()}}, \code{\link[viridisLite:viridis.map]{viridis.map}}}
 }}
 

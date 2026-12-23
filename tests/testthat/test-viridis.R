@@ -1,21 +1,20 @@
 context("scales")
 test_that("scales work correctly", {
-
   fill_scale <- scale_fill_viridis(option = "A", discrete = TRUE)
   expect_equal(fill_scale$is_discrete(), TRUE)
 
   color_scale <- scale_color_viridis(option = "A", discrete = TRUE)
   expect_equal(color_scale$is_discrete(), TRUE)
 
-  expect_equal(viridis_pal(1)(5),
-               c("#440154FF", "#3B528BFF", "#21908CFF", "#5DC863FF", "#FDE725FF"))
-
+  expect_equal(
+    viridis_pal(1)(5),
+    c("#440154FF", "#3B528BFF", "#21908CFF", "#5DC863FF", "#FDE725FF")
+  )
 })
 
 
 context("colorandfill")
 test_that("visual elements are correct", {
-
   skip_on_cran()
   skip_if(getRversion() < "4.1")
 
@@ -23,10 +22,11 @@ test_that("visual elements are correct", {
   library(MASS)
   library(gridExtra)
 
-  data("geyser", package="MASS")
+  data("geyser", package = "MASS")
 
   ggplot(geyser, aes(x = duration, y = waiting)) +
-    xlim(0.5, 6) + ylim(40, 110) +
+    xlim(0.5, 6) +
+    ylim(40, 110) +
     stat_density2d(aes(fill = ..level..), geom = "polygon") +
     theme_bw() +
     theme(panel.grid = element_blank()) -> gg
@@ -48,5 +48,4 @@ test_that("visual elements are correct", {
   vdiffr::expect_doppelganger("f", FF)
   vdiffr::expect_doppelganger("g", G)
   vdiffr::expect_doppelganger("h", H)
-
 })
