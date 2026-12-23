@@ -91,7 +91,7 @@ provides additional functionalities, in particular bindings for `ggplot2`.
 
 The package contains eight color scales: "viridis", the primary choice, and 
 five alternatives with similar properties - "magma", "plasma", "inferno", 
-"civids", "mako", and "rocket" -, and a rainbow color map - "turbo". 
+"cividis", "mako", and "rocket" -, and a rainbow color map - "turbo". 
 
 The color maps `viridis`, `magma`, `inferno`, and `plasma` were created by 
 Stéfan van der Walt ([@stefanv](https://github.com/stefanv)) and Nathaniel Smith ([@njsmith](https://github.com/njsmith)). If you want to know more about the 
@@ -112,7 +112,7 @@ statistical data visualization package for Python. More info about `mako` and
 
 The color map `turbo` was developed by Anton Mikhailov to address the 
 shortcomings of the Jet rainbow color map such as false detail, banding and 
-color blindness ambiguity. More infor about `turbo` can be found
+color blindness ambiguity. More info about `turbo` can be found
 [here](https://ai.googleblog.com/2019/08/turbo-improved-rainbow-colormap-for.html).
 
 ```{r for_repeat, include=FALSE}
@@ -233,8 +233,8 @@ We can see that in these cases, "rainbow" is quite problematic - it is not
 perceptually consistent across its range.  "Heat" washes
 out at bright colors, as do the brewer scales to a lesser extent. The ggplot scale
 does not wash out, but it has a low perceptual range - there's not much contrast
-between low and high values.  The "viridis" and "magma" scales do better - they cover a wide perceptual range in brightness in brightness and blue-yellow, and do not rely as much on red-green contrast. They do less well
-under tritanopia (blue-blindness), but this is an extrememly rare form of colorblindness.
+between low and high values.  The "viridis" and "magma" scales do better - they cover a wide perceptual range in brightness and blue-yellow, and do not rely as much on red-green contrast. They do less well
+under tritanopia (blue-blindness), but this is an extremely rare form of colorblindness.
 
 --- 
 
@@ -242,7 +242,7 @@ under tritanopia (blue-blindness), but this is an extrememly rare form of colorb
 
 The `viridis()` function produces the `viridis` color scale.  You can choose
 the other color scale options using the `option` parameter or the convenience
-functions `magma()`, `plasma()`, `inferno()`, `cividis()`, `mako()`, `rocket`()`,
+functions `magma()`, `plasma()`, `inferno()`, `cividis()`, `mako()`, `rocket()`,
 and `turbo()`.
 
 Here the `inferno()` scale is used for a raster of U.S. max temperature:
