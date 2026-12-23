@@ -19,17 +19,19 @@ test_that("visual elements are correct", {
   skip_if(getRversion() < "4.1")
 
   library(ggplot2)
-  library(MASS)
-  library(gridExtra)
 
-  data("geyser", package = "MASS")
+  polygons <- data.frame(
+    x = rep(c(0, 1, 1, 0), 4) + rep(0:3, each = 4),
+    y = rep(c(0, 0, 1, 1), 4),
+    group = rep(1:4, each = 4),
+    level = rep(c(0, 1 / 3, 2 / 3, 1), each = 4)
+  )
 
-  ggplot(geyser, aes(x = duration, y = waiting)) +
-    xlim(0.5, 6) +
-    ylim(40, 110) +
-    stat_density2d(aes(fill = ..level..), geom = "polygon") +
+  gg <- ggplot(polygons, aes(x, y, group = group, fill = level)) +
+    geom_polygon() +
+    coord_equal() +
     theme_bw() +
-    theme(panel.grid = element_blank()) -> gg
+    theme(panel.grid = element_blank())
 
   A <- gg + scale_fill_viridis(option = "A") + labs(x = "Viridis A", y = NULL)
   B <- gg + scale_fill_viridis(option = "B") + labs(x = "Viridis B", y = NULL)
