@@ -35,7 +35,6 @@ Suggests:
     knitr,
     dichromat,
     colorspace,
-    httr,
     mapproj,
     vdiffr,
     svglite (>= 1.2.0),

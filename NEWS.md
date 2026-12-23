@@ -6,6 +6,7 @@
 
 ## Minor improvements and fixes
 
+* Make the vignette independent of network access.
 * Fix a problem with ggplot next release (thanks to @teunbrand). 
 
 ---
