@@ -301,6 +301,6 @@ p + geom_point(size=4, aes(colour = factor(cyl))) +
 
 Here are some examples of viridis being used in the wild:
 
-James Curley uses **viridis** for matrix plots ([Code](https://gist.github.com/jalapic/9a1c069aa8cee4089c1e)):
+James Curley uses **viridis** for matrix plots ([Code](https://gist.github.com/jalapic/9a1c069aa8cee4089c1e)). The figure is included with his permission:
 
 ![Matrix plots by James Curley](curley-viridis.png)
