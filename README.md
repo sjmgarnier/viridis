@@ -1,11 +1,11 @@
 # viridis - Colorblind-Friendly Color Maps for R <img src="man/figures/logo.png" align="right" alt="" width="120" />
 
 [![cran version](http://www.r-pkg.org/badges/version/viridis)](https://cran.r-project.org/package=viridis)
-[![rstudio mirror per-month downloads](http://cranlogs.r-pkg.org/badges/viridis)](https://github.com/metacran/cranlogs.app)
-[![rstudio mirror total downloads](http://cranlogs.r-pkg.org/badges/grand-total/viridis?color=yellowgreen)](https://github.com/metacran/cranlogs.app)
+[![rstudio mirror per-month downloads](http://cranlogs.r-pkg.org/badges/viridis)](https://github.com/r-hub/cranlogs.app)
+[![rstudio mirror total downloads](http://cranlogs.r-pkg.org/badges/grand-total/viridis?color=yellowgreen)](https://github.com/r-hub/cranlogs.app)
 [![R-CMD-check](https://github.com/sjmgarnier/viridis/workflows/R-CMD-check/badge.svg)](https://github.com/sjmgarnier/viridis/actions)
-[![Coverage Status](https://img.shields.io/codecov/c/github/sjmgarnier/viridis/master.svg)](https://codecov.io/github/sjmgarnier/viridis?branch=master)
-[![DOI](https://zenodo.org/badge/39225838.svg)](https://zenodo.org/badge/latestdoi/39225838)
+[![Coverage Status](https://img.shields.io/codecov/c/github/sjmgarnier/viridis/master.svg)](https://app.codecov.io/gh/sjmgarnier/viridis?branch=master)
+[![DOI](https://zenodo.org/badge/39225838.svg)](https://zenodo.org/doi/10.5281/zenodo.4679423)
 
 
 ## Description
@@ -44,7 +44,7 @@ library(viridis)
 
 If you prefer to install the development version from this GitHub repository,
 simply copy the following lines of code in your R terminal and it should install 
-everything you need to use `viridisLite` on your computer: 
+everything you need to use `viridis` on your computer: 
 
 ```{r}
 if (!require("devtools")) 
@@ -66,7 +66,7 @@ SciPy 2015.
 
 The color map `cividis` is a corrected version of 'viridis', developed by 
 Jamie R. Nuñez, Christopher R. Anderton, and Ryan S. Renslow, and originally 
-ported to `R` by Marco Sciaini ([@msciain](https://github.com/marcosci)). More 
+ported to `R` by Marco Sciaini ([@marcosci](https://github.com/marcosci)). More 
 info about `cividis` can be found in 
 [this paper](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0199239).
 

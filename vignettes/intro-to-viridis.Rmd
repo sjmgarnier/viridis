@@ -90,7 +90,7 @@ provides additional functionalities, in particular bindings for `ggplot2`.
 # The Color Scales
 
 The package contains eight color scales: "viridis", the primary choice, and 
-five alternatives with similar properties - "magma", "plasma", "inferno", 
+six alternatives with similar properties - "magma", "plasma", "inferno", 
 "cividis", "mako", and "rocket" -, and a rainbow color map - "turbo". 
 
 The color maps `viridis`, `magma`, `inferno`, and `plasma` were created by 
@@ -101,7 +101,7 @@ SciPy 2015.
 
 The color map `cividis` is a corrected version of 'viridis', developed by 
 Jamie R. Nuñez, Christopher R. Anderton, and Ryan S. Renslow, and originally 
-ported to `R` by Marco Sciaini ([@msciain](https://github.com/marcosci)). More 
+ported to `R` by Marco Sciaini ([@marcosci](https://github.com/marcosci)). More 
 info about `cividis` can be found in 
 [this paper](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0199239).
 
@@ -150,7 +150,7 @@ img(rev(turbo(n_col)), "turbo")
 Let's compare the viridis and magma scales against these other commonly used 
 sequential color palettes in R:
 
-- Base R palettes: `rainbow.colors`, `heat.colors`, `cm.colors`
+- Base R palettes: `rainbow`, `heat.colors`
 - The default **ggplot2** palette
 - Sequential [colorbrewer](https://colorbrewer2.org/) palettes, both default 
   blues and the more viridis-like yellow-green-blue
@@ -258,7 +258,7 @@ image(us, col=inferno(256), asp=1, axes=FALSE, xaxs="i", xaxt='n', yaxt='n', ann
 The package also contains color scale functions for **ggplot**
 plots: `scale_color_viridis()` and `scale_fill_viridis()`. As with `viridis()`, 
 you can use the other scales with the `option` argument in the `ggplot` scales.  
-Here the "magma" scale is used for a cloropleth map of U.S. unemployment:
+Here the "magma" scale is used for a choropleth map of U.S. unemployment:
 
 ```{r, ggplot2}
 library(maps)

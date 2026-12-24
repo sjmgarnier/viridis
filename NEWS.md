@@ -4,13 +4,14 @@
 
 * Fix the authors of the BibTeX citation.
 * Fix the `scale_name` deprecation warning of the discrete scales.
-* Require ggplot2 3.5.0 or later.
-* Require R 4.2 or later.
-* Export `viridisMap()`.
+* Make the vignette independent of network access.
 * Move gridExtra to Suggests.
 * Move viridisLite to Imports. `library(viridis)` no longer attaches it.
-* Make the vignette independent of network access.
+* Require ggplot2 3.5.0 or later.
+* Require R 4.2 or later.
 * State that `turbo` is not perceptually uniform.
+* With viridisLite 0.5.0, the scales and `viridis_pal()` stop with an error for an unknown `option` or an invalid `alpha`.
+* Export `viridisMap()`.
 
 ---
 
