@@ -44,8 +44,10 @@ scale_colour_viridis(
 \code{discrete == TRUE}, or \code{\link[ggplot2]{scale_fill_gradientn}}/
 \code{\link[ggplot2]{scale_color_gradientn}} if \code{discrete == FALSE}.}
 
-\item{alpha}{The alpha transparency, a number in [0,1], see argument alpha in
-\code{\link[grDevices]{hsv}}.}
+\item{alpha}{The alpha transparency: one number in [0,1], or a vector of such
+numbers that is not longer than the number of colors. A shorter vector is
+repeated. With \code{NULL}, the colors have no transparency. See argument
+alpha in \code{\link[grDevices]{hsv}}.}
 
 \item{begin}{The (corrected) hue in [0,1] at which the color map begins.}
 
@@ -75,6 +77,10 @@ Eight options are available:
 name(s) of the aesthetic(s) that this scale works with. This can be useful,
 for example, to apply colour settings to the colour and fill aesthetics at
 the same time, via aesthetics = c("colour", "fill").}
+}
+\value{
+A \code{ggplot2} scale: discrete if \code{discrete = TRUE},
+ continuous if not.
 }
 \description{
 Scale functions (fill and colour/color) for

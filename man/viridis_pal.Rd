@@ -7,16 +7,18 @@
 viridis_pal(alpha = 1, begin = 0, end = 1, direction = 1, option = "D")
 }
 \arguments{
-\item{alpha}{The alpha transparency, a number in [0,1], see argument alpha in
-\code{\link[grDevices]{hsv}}.}
+\item{alpha}{The alpha transparency: one number in [0,1], or a vector of such
+numbers that is not longer than the number of colors. A shorter vector is
+repeated. With \code{NULL}, the colors have no transparency. See argument
+alpha in \code{\link[grDevices]{hsv}}.}
 
 \item{begin}{The (corrected) hue in [0,1] at which the color map begins.}
 
 \item{end}{The (corrected) hue in [0,1] at which the color map ends.}
 
 \item{direction}{Sets the order of colors in the scale. If 1, the default,
-colors are ordered from darkest to lightest. If -1, the order of colors is
-reversed.}
+colors are ordered from darkest to lightest (except \code{turbo}, which is
+dark at both ends). If -1, the order of colors is reversed.}
 
 \item{option}{A character string indicating the color map option to use.
 Eight options are available:
@@ -31,6 +33,10 @@ Eight options are available:
  \item "turbo" (or "H")
 }}
 }
+\value{
+A function that takes a number \code{n} and returns \code{n} colors
+ as hex codes.
+}
 \description{
 A wrapper function around \code{\link[viridisLite]{viridis}} to
  turn it into a palette function compatible with
@@ -42,8 +48,9 @@ See \code{\link[viridisLite]{viridis}} and
  palettes.
 }
 \examples{
-library(scales)
-show_col(viridis_pal()(12))
+if (requireNamespace("scales", quietly = TRUE)) {
+  scales::show_col(viridis_pal()(12))
+}
 
 }
 \author{

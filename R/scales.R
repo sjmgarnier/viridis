@@ -8,16 +8,18 @@
 #'  \code{\link[viridisLite]{viridis.map}} for more information on the color
 #'  palettes.
 #'
-#' @param alpha The alpha transparency, a number in [0,1], see argument alpha in
-#' \code{\link[grDevices]{hsv}}.
+#' @param alpha The alpha transparency: one number in [0,1], or a vector of such
+#'  numbers that is not longer than the number of colors. A shorter vector is
+#'  repeated. With \code{NULL}, the colors have no transparency. See argument
+#'  alpha in \code{\link[grDevices]{hsv}}.
 #'
 #' @param begin The (corrected) hue in [0,1] at which the color map begins.
 #'
 #' @param end The (corrected) hue in [0,1] at which the color map ends.
 #'
 #' @param direction Sets the order of colors in the scale. If 1, the default,
-#'  colors are ordered from darkest to lightest. If -1, the order of colors is
-#'  reversed.
+#'  colors are ordered from darkest to lightest (except \code{turbo}, which is
+#'  dark at both ends). If -1, the order of colors is reversed.
 #'
 #' @param option A character string indicating the color map option to use.
 #'  Eight options are available:
@@ -35,9 +37,13 @@
 #' @author Bob Rudis: \email{bob@@rud.is}
 #' @author Simon Garnier: \email{garnier@@njit.edu}
 #'
+#' @return A function that takes a number \code{n} and returns \code{n} colors
+#'  as hex codes.
+#'
 #' @examples
-#' library(scales)
-#' show_col(viridis_pal()(12))
+#' if (requireNamespace("scales", quietly = TRUE)) {
+#'   scales::show_col(viridis_pal()(12))
+#' }
 #'
 #' @importFrom viridisLite viridis
 #'
@@ -74,8 +80,10 @@ viridis_pal <- function(
 #'  \code{discrete == TRUE}, or \code{\link[ggplot2]{scale_fill_gradientn}}/
 #'  \code{\link[ggplot2]{scale_color_gradientn}} if \code{discrete == FALSE}.
 #'
-#' @param alpha The alpha transparency, a number in [0,1], see argument alpha in
-#' \code{\link[grDevices]{hsv}}.
+#' @param alpha The alpha transparency: one number in [0,1], or a vector of such
+#'  numbers that is not longer than the number of colors. A shorter vector is
+#'  repeated. With \code{NULL}, the colors have no transparency. See argument
+#'  alpha in \code{\link[grDevices]{hsv}}.
 #'
 #' @param begin The (corrected) hue in [0,1] at which the color map begins.
 #'
@@ -113,6 +121,9 @@ viridis_pal <- function(
 #' @author Simon Garnier: \email{garnier@@njit.edu}
 #'
 #' @importFrom ggplot2 scale_fill_gradientn scale_color_gradientn discrete_scale
+#'
+#' @return A \code{ggplot2} scale: discrete if \code{discrete = TRUE},
+#'  continuous if not.
 #'
 #' @examples
 #' library(ggplot2)
