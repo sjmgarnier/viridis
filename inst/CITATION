@@ -1,6 +1,6 @@
 citHeader("To cite viridis/viridisLite in publications use:")
 
-year <- sub("-.*", "", meta$Date)
+year <- substr(c(meta$`Date/Publication`, meta$Packaged, format(Sys.Date()))[1], 1, 4)
 note <- paste(meta$Package, sprintf("package version %s", meta$Version))
 
 bibentry(

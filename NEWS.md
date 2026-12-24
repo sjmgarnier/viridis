@@ -1,4 +1,4 @@
-# viridis (development version)
+# viridis 0.7.0
 
 ## Minor improvements and fixes
 
