@@ -6,7 +6,7 @@ note <- paste(meta$Package, sprintf("package version %s", meta$Version))
 bibentry(
   bibtype  = "Manual",
   title    = "{viridis(Lite)} - Colorblind-Friendly Color Maps for R",
-  author   = "Garnier, Simon and Ross, Noam and Rudis, Robert and Camargo, Antônio Pedro and Sciaini, Marco and Scherer, Cédric",
+  author   = "Simon Garnier and Noam Ross and Robert Rudis and Antônio Pedro Camargo and Marco Sciaini and Cédric Scherer",
   journal  = "",
   year     = year,
   volume   = "",
