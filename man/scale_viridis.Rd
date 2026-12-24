@@ -115,7 +115,8 @@ if (requireNamespace("hexbin", quietly = TRUE)) {
   print(p)
 }
 
-if (requireNamespace("MASS", quietly = TRUE)) {
+if (requireNamespace("MASS", quietly = TRUE) &&
+    requireNamespace("gridExtra", quietly = TRUE)) {
   library(gridExtra)
   data("geyser", package = "MASS")
 

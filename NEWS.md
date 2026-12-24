@@ -7,6 +7,7 @@
 * Require ggplot2 3.5.0 or later.
 * Require R 4.2 or later.
 * Export `viridisMap()`.
+* Move gridExtra to Suggests.
 * Move viridisLite to Imports. `library(viridis)` no longer attaches it.
 * Make the vignette independent of network access.
 * State that `turbo` is not perceptually uniform.

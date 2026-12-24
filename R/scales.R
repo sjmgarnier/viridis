@@ -114,8 +114,6 @@ viridis_pal <- function(
 #'
 #' @importFrom ggplot2 scale_fill_gradientn scale_color_gradientn discrete_scale
 #'
-#' @importFrom gridExtra grid.arrange
-#'
 #' @examples
 #' library(ggplot2)
 #'
@@ -141,7 +139,8 @@ viridis_pal <- function(
 #'   print(p)
 #' }
 #'
-#' if (requireNamespace("MASS", quietly = TRUE)) {
+#' if (requireNamespace("MASS", quietly = TRUE) &&
+#'     requireNamespace("gridExtra", quietly = TRUE)) {
 #'   library(gridExtra)
 #'   data("geyser", package = "MASS")
 #'

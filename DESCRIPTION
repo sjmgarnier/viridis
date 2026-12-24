@@ -25,12 +25,12 @@ Depends:
     R (>= 4.2)
 Imports:
     ggplot2 (>= 3.5.0),
-    gridExtra,
     viridisLite (>= 0.4.0)
 Suggests:
     hexbin (>= 1.27.0),
     scales,
     MASS,
+    gridExtra,
     knitr,
     dichromat,
     colorspace,
