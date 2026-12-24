@@ -18,3 +18,4 @@ cran-comments.md
 ^CRAN-RELEASE$
 ^CRAN-SUBMISSION$
 .vscode
+^man/figures/maps\.png$
